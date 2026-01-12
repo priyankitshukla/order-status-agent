@@ -34,7 +34,8 @@ ORDER_DATA = {
                 "order_date": "2024-01-15",
                 "delivery_date": "2024-01-20",
                 "total_amount": 1250.00,
-                "tracking_number": "TRK001234567"
+                "tracking_number": "TRK001234567",
+                "delivery_address": "123 Main Street, Apt 4B, New York, NY 10001"
             },
             {
                 "order_id": "ORD-2024-005",
@@ -44,7 +45,8 @@ ORDER_DATA = {
                 "estimated_delivery": "2024-02-18",
                 "total_amount": 450.00,
                 "tracking_number": "TRK001234568",
-                "current_location": "Distribution Center - Chicago"
+                "current_location": "Distribution Center - Chicago",
+                "delivery_address": "123 Main Street, Apt 4B, New York, NY 10001"
             },
             {
                 "order_id": "ORD-2024-009",
@@ -52,7 +54,8 @@ ORDER_DATA = {
                 "items": ["USB Hub", "HDMI Cable"],
                 "order_date": "2024-02-15",
                 "estimated_delivery": "2024-02-22",
-                "total_amount": 75.00
+                "total_amount": 75.00,
+                "delivery_address": "123 Main Street, Apt 4B, New York, NY 10001"
             },
             {
                 "order_id": "ORD-2024-010",
@@ -62,7 +65,8 @@ ORDER_DATA = {
                 "shipped_date": "2024-02-14",
                 "estimated_delivery": "2024-02-19",
                 "total_amount": 120.00,
-                "tracking_number": "TRK001234569"
+                "tracking_number": "TRK001234569",
+                "delivery_address": "123 Main Street, Apt 4B, New York, NY 10001"
             },
             {
                 "order_id": "ORD-2023-095",
@@ -70,7 +74,8 @@ ORDER_DATA = {
                 "items": ["Desk Lamp", "Cable Organizer"],
                 "order_date": "2023-12-20",
                 "delivery_date": "2023-12-28",
-                "total_amount": 85.00
+                "total_amount": 85.00,
+                "delivery_address": "123 Main Street, Apt 4B, New York, NY 10001"
             }
         ]
     },
@@ -86,7 +91,8 @@ ORDER_DATA = {
                 "items": ["Headphones", "USB Cable"],
                 "order_date": "2024-02-05",
                 "estimated_delivery": "2024-02-15",
-                "total_amount": 150.00
+                "total_amount": 150.00,
+                "delivery_address": "456 Oak Avenue, Suite 200, Los Angeles, CA 90001"
             },
             {
                 "order_id": "ORD-2024-003",
@@ -94,7 +100,8 @@ ORDER_DATA = {
                 "items": ["Smartphone Case"],
                 "order_date": "2024-01-20",
                 "delivery_date": "2024-01-25",
-                "total_amount": 25.00
+                "total_amount": 25.00,
+                "delivery_address": "456 Oak Avenue, Suite 200, Los Angeles, CA 90001"
             },
             {
                 "order_id": "ORD-2024-011",
@@ -102,7 +109,8 @@ ORDER_DATA = {
                 "items": ["Screen Protector", "Phone Stand"],
                 "order_date": "2024-02-16",
                 "estimated_delivery": "2024-02-23",
-                "total_amount": 45.00
+                "total_amount": 45.00,
+                "delivery_address": "456 Oak Avenue, Suite 200, Los Angeles, CA 90001"
             },
             {
                 "order_id": "ORD-2024-012",
@@ -111,7 +119,8 @@ ORDER_DATA = {
                 "order_date": "2024-02-08",
                 "estimated_delivery": "2024-02-16",
                 "total_amount": 90.00,
-                "tracking_number": "TRK001234570"
+                "tracking_number": "TRK001234570",
+                "delivery_address": "456 Oak Avenue, Suite 200, Los Angeles, CA 90001"
             }
         ]
     },
@@ -127,7 +136,8 @@ ORDER_DATA = {
                 "items": ["Tablet", "Stylus"],
                 "order_date": "2024-02-12",
                 "estimated_delivery": "2024-02-20",
-                "total_amount": 550.00
+                "total_amount": 550.00,
+                "delivery_address": "789 Pine Road, Unit 5, Chicago, IL 60601"
             },
             {
                 "order_id": "ORD-2024-013",
@@ -137,7 +147,8 @@ ORDER_DATA = {
                 "shipped_date": "2024-02-13",
                 "estimated_delivery": "2024-02-18",
                 "total_amount": 60.00,
-                "tracking_number": "TRK001234571"
+                "tracking_number": "TRK001234571",
+                "delivery_address": "789 Pine Road, Unit 5, Chicago, IL 60601"
             },
             {
                 "order_id": "ORD-2024-014",
@@ -145,7 +156,8 @@ ORDER_DATA = {
                 "items": ["USB-C Cable", "Power Adapter"],
                 "order_date": "2024-01-25",
                 "delivery_date": "2024-02-01",
-                "total_amount": 35.00
+                "total_amount": 35.00,
+                "delivery_address": "789 Pine Road, Unit 5, Chicago, IL 60601"
             },
             {
                 "order_id": "ORD-2024-015",
@@ -153,7 +165,8 @@ ORDER_DATA = {
                 "items": ["Bluetooth Speaker"],
                 "order_date": "2024-02-17",
                 "estimated_delivery": "2024-02-24",
-                "total_amount": 120.00
+                "total_amount": 120.00,
+                "delivery_address": "789 Pine Road, Unit 5, Chicago, IL 60601"
             }
         ]
     },
@@ -169,7 +182,8 @@ ORDER_DATA = {
                 "items": ["Gaming Mouse", "Mouse Pad"],
                 "order_date": "2024-01-30",
                 "delivery_date": "2024-02-05",
-                "total_amount": 95.00
+                "total_amount": 95.00,
+                "delivery_address": "321 Elm Street, Floor 3, Houston, TX 77001"
             },
             {
                 "order_id": "ORD-2024-007",
@@ -178,7 +192,8 @@ ORDER_DATA = {
                 "order_date": "2024-02-01",
                 "cancellation_date": "2024-02-03",
                 "total_amount": 40.00,
-                "refund_status": "Processed"
+                "refund_status": "Processed",
+                "delivery_address": "321 Elm Street, Floor 3, Houston, TX 77001"
             },
             {
                 "order_id": "ORD-2024-016",
@@ -187,7 +202,8 @@ ORDER_DATA = {
                 "order_date": "2024-02-11",
                 "estimated_delivery": "2024-02-18",
                 "total_amount": 180.00,
-                "tracking_number": "TRK001234572"
+                "tracking_number": "TRK001234572",
+                "delivery_address": "321 Elm Street, Floor 3, Houston, TX 77001"
             },
             {
                 "order_id": "ORD-2024-017",
@@ -197,7 +213,8 @@ ORDER_DATA = {
                 "shipped_date": "2024-02-15",
                 "estimated_delivery": "2024-02-20",
                 "total_amount": 110.00,
-                "tracking_number": "TRK001234573"
+                "tracking_number": "TRK001234573",
+                "delivery_address": "321 Elm Street, Floor 3, Houston, TX 77001"
             }
         ]
     },
@@ -215,7 +232,8 @@ ORDER_DATA = {
                 "shipped_date": "2024-02-11",
                 "estimated_delivery": "2024-02-16",
                 "total_amount": 200.00,
-                "tracking_number": "TRK001234574"
+                "tracking_number": "TRK001234574",
+                "delivery_address": "555 Maple Drive, Apartment 12, Seattle, WA 98101"
             },
             {
                 "order_id": "ORD-2024-018",
@@ -223,7 +241,8 @@ ORDER_DATA = {
                 "items": ["Webcam", "Microphone"],
                 "order_date": "2024-01-28",
                 "delivery_date": "2024-02-04",
-                "total_amount": 160.00
+                "total_amount": 160.00,
+                "delivery_address": "555 Maple Drive, Apartment 12, Seattle, WA 98101"
             },
             {
                 "order_id": "ORD-2024-019",
@@ -231,7 +250,8 @@ ORDER_DATA = {
                 "items": ["Ring Light", "Tripod"],
                 "order_date": "2024-02-14",
                 "estimated_delivery": "2024-02-21",
-                "total_amount": 140.00
+                "total_amount": 140.00,
+                "delivery_address": "555 Maple Drive, Apartment 12, Seattle, WA 98101"
             },
             {
                 "order_id": "ORD-2024-020",
@@ -239,7 +259,8 @@ ORDER_DATA = {
                 "items": ["Green Screen", "LED Strip"],
                 "order_date": "2024-02-18",
                 "estimated_delivery": "2024-02-25",
-                "total_amount": 220.00
+                "total_amount": 220.00,
+                "delivery_address": "555 Maple Drive, Apartment 12, Seattle, WA 98101"
             }
         ]
     }

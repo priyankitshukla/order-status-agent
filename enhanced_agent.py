@@ -184,6 +184,7 @@ class EnhancedOrderAgent:
         """
         order = order_data.get("order", {})
         customer_name = order_data.get("customer_name", "")
+        order_id = order.get('order_id', '')
         
         status_emoji = {
             "Delivered": "✅",
@@ -194,7 +195,8 @@ class EnhancedOrderAgent:
             "Cancelled": "❌"
         }.get(order.get("status", ""), "📦")
         
-        formatted = f"{status_emoji} **Order Details for {order.get('order_id')}**\n\n"
+        # Start with order number prominently displayed
+        formatted = f"{status_emoji} **Order Number: {order_id}**\n\n"
         formatted += f"**Status:** {order.get('status')}\n"
         formatted += f"**Customer:** {customer_name}\n"
         formatted += f"**Order Date:** {order.get('order_date')}\n"
@@ -203,17 +205,25 @@ class EnhancedOrderAgent:
             formatted += f"  • {item}\n"
         formatted += f"**Total Amount:** ${order.get('total_amount', 0):.2f}\n\n"
         
-        if order.get('tracking_number'):
-            formatted += f"**Tracking Number:** {order.get('tracking_number')}\n"
-        
+        # Show expected delivery date prominently
         if order.get('delivery_date'):
             formatted += f"**Delivered On:** {order.get('delivery_date')}\n"
-        elif order.get('shipped_date'):
-            formatted += f"**Shipped On:** {order.get('shipped_date')}\n"
-            if order.get('estimated_delivery'):
-                formatted += f"**Estimated Delivery:** {order.get('estimated_delivery')}\n"
         elif order.get('estimated_delivery'):
-            formatted += f"**Estimated Delivery:** {order.get('estimated_delivery')}\n"
+            formatted += f"**Expected Delivery Date:** {order.get('estimated_delivery')}\n"
+        elif order.get('shipped_date'):
+            if order.get('estimated_delivery'):
+                formatted += f"**Expected Delivery Date:** {order.get('estimated_delivery')}\n"
+            formatted += f"**Shipped On:** {order.get('shipped_date')}\n"
+        
+        # Show delivery address
+        delivery_address = order.get('delivery_address')
+        if delivery_address:
+            formatted += f"**Delivery Address:** {delivery_address}\n"
+        else:
+            formatted += f"**Delivery Address:** Not available\n"
+        
+        if order.get('tracking_number'):
+            formatted += f"**Tracking Number:** {order.get('tracking_number')}\n"
         
         if order.get('current_location'):
             formatted += f"**Current Location:** {order.get('current_location')}\n"

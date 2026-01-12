@@ -30,12 +30,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
 async function setAccount() {
     const accountInput = document.getElementById('accountInput');
+    const setAccountBtn = document.getElementById('setAccountBtn');
     const accountNumber = accountInput.value.trim().toUpperCase();
     
     if (!accountNumber) {
         alert('Please enter an account number');
         return;
     }
+
+    // Disable button and show spinner
+    setAccountBtn.disabled = true;
+    const originalBtnText = setAccountBtn.innerHTML;
+    setAccountBtn.innerHTML = '<div class="loading" style="display: inline-block; width: 16px; height: 16px; margin-right: 8px;"></div> Loading...';
 
     try {
         const response = await fetch('/api/set-account', {
@@ -47,6 +53,10 @@ async function setAccount() {
         });
 
         const data = await response.json();
+
+        // Re-enable button
+        setAccountBtn.disabled = false;
+        setAccountBtn.innerHTML = originalBtnText;
 
         if (response.ok) {
             currentAccountNumber = accountNumber;
@@ -71,6 +81,9 @@ async function setAccount() {
         }
     } catch (error) {
         console.error('Error:', error);
+        // Re-enable button
+        setAccountBtn.disabled = false;
+        setAccountBtn.innerHTML = originalBtnText;
         alert('Failed to set account. Please try again.');
     }
 }
@@ -131,8 +144,6 @@ function addMessage(role, content, isError = false) {
     
     if (isError) {
         messageDiv.innerHTML = `<div class="error-message">${escapeHtml(content)}</div>`;
-    } else if (role === 'assistant' && content.includes('Welcome')) {
-        messageDiv.innerHTML = `<div class="welcome-message">${escapeHtml(content)}</div>`;
     } else {
         const contentDiv = document.createElement('div');
         contentDiv.className = 'message-content';
@@ -159,6 +170,11 @@ function removeMessage(messageId) {
 }
 
 function formatMessage(content) {
+    // Special handling for loading indicator so HTML renders as spinner
+    if (content.trim() === '<div class="loading"></div>') {
+        return content;
+    }
+    
     // Format markdown-like syntax
     content = escapeHtml(content);
     
@@ -181,9 +197,38 @@ function escapeHtml(text) {
 }
 
 async function queryOrder(orderId) {
-    const messageInput = document.getElementById('messageInput');
-    messageInput.value = `Show details for ${orderId}`;
-    sendMessage();
+    // Show loading indicator
+    const loadingId = addMessage('assistant', '<div class="loading"></div>');
+    
+    try {
+        // Use chat API which will extract order ID and return only that order's details
+        const response = await fetch('/api/chat', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                message: `Show details for ${orderId}`,
+                account_number: currentAccountNumber
+            })
+        });
+        
+        const data = await response.json();
+        
+        // Remove loading indicator
+        removeMessage(loadingId);
+        
+        if (response.ok) {
+            // Display only this order's details
+            addMessage('assistant', data.response);
+        } else {
+            addMessage('assistant', `Error: ${data.error}`, true);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        removeMessage(loadingId);
+        addMessage('assistant', 'Failed to fetch order details. Please try again.', true);
+    }
 }
 
 async function showOrders() {
